@@ -4,7 +4,7 @@ mod_habitos_ui <- function(id) {
     div(
       class = "cabecalho-aba",
       h2("Como esse público bebe café"),
-      p("Fora da prova: a bebida do dia a dia, o preparo em casa, a torra de que gostam e quanto gastam por mês.")
+      p("Fora da prova: a bebida do dia a dia, o preparo em casa, a torra de que gostam, o gasto e quantas xícaras cabem em cada escolaridade.")
     ),
     uiOutput(ns("kpis")),
     fluidRow(
@@ -22,6 +22,9 @@ mod_habitos_ui <- function(id) {
     fluidRow(
       caixa_grafico(ns("gasto"), "340px"),
       caixa_grafico(ns("equipamento"), "360px")
+    ),
+    fluidRow(
+      caixa_grafico(ns("xicaras_escola"), "460px", 12)
     )
   )
 }
@@ -98,5 +101,9 @@ mod_habitos_server <- function(id, dados) {
         ordem = niveis_equipamento
       )
     }, res = 120, bg = "transparent")
+
+    output$xicaras_escola <- renderPlot({
+      grafico_xicaras_escolaridade(dados())
+    }, res = 110, bg = "transparent")
   })
 }

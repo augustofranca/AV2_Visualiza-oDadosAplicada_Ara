@@ -78,6 +78,35 @@ h1, h2, h3, h4,
   font-family: var(--fonte-titulo);
 }
 
+.brand-link .brand-text {
+  font-size: 1rem;
+  line-height: 1.15;
+}
+
+.marca-cabecalho {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 3.5rem;
+  padding: 0 0.85rem 0 0.15rem;
+  line-height: 1.15;
+  pointer-events: none;
+}
+
+.marca-nome {
+  font-family: var(--fonte-titulo);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--espresso);
+}
+
+.marca-sub {
+  font-family: var(--fonte-corpo);
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--suave);
+}
+
 .main-sidebar {
   background: var(--papel) !important;
   border-right: 1px solid var(--crema);
@@ -120,6 +149,43 @@ h1, h2, h3, h4,
   margin: 0;
   color: var(--suave);
   line-height: 1.5;
+}
+
+.secao-metodo {
+  background: var(--cartao);
+  border-radius: var(--raio);
+  box-shadow: 0 10px 28px rgba(43, 27, 20, 0.06);
+  margin: 0 0.35rem 1rem;
+  padding: 1.15rem 1.35rem 1.25rem;
+  max-width: 46rem;
+}
+
+.secao-metodo h3 {
+  margin: 0 0 0.55rem;
+  font-size: 1.35rem;
+}
+
+.secao-metodo p,
+.secao-metodo li {
+  line-height: 1.55;
+  color: var(--tinta);
+}
+
+.secao-metodo p {
+  margin: 0 0 0.75rem;
+}
+
+.secao-metodo p:last-child {
+  margin-bottom: 0;
+}
+
+.secao-metodo ul {
+  margin: 0.15rem 0 0.85rem;
+  padding-left: 1.15rem;
+}
+
+.secao-metodo li {
+  margin-bottom: 0.28rem;
 }
 
 .legenda-cafes {
@@ -188,15 +254,40 @@ h1, h2, h3, h4,
   box-shadow: 0 10px 28px rgba(43, 27, 20, 0.05);
 }
 
-.control-sidebar {
-  color: var(--tinta);
-  border-left: 1px solid var(--crema);
-  padding-bottom: 1.5rem;
+.main-sidebar .sidebar {
+  overflow-y: auto;
+  height: calc(100vh - 3.5rem);
+  padding-bottom: 1.25rem;
 }
 
-.control-sidebar h4 {
-  margin: 0.2rem 0 0.35rem;
-  font-size: 1.35rem;
+.sidebar-filtros {
+  margin: 0.35rem 0.85rem 0.6rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--crema);
+  color: var(--tinta);
+}
+
+.sidebar-filtros h4 {
+  margin: 0.1rem 0 0.35rem;
+  font-size: 1.2rem;
+}
+
+.sidebar-filtros .form-group {
+  margin-bottom: 0.75rem;
+}
+
+.sidebar-filtros .control-label {
+  color: var(--espresso);
+  font-weight: 600;
+}
+
+.sidebar-filtros .checkbox {
+  margin-top: 0.12rem;
+  margin-bottom: 0.12rem;
+}
+
+.sidebar-filtros .irs {
+  margin-top: 0.35rem;
 }
 
 .filtro-nota,
@@ -249,4 +340,10 @@ input[type="checkbox"] {
   border-top: 1px solid var(--crema);
   color: var(--suave);
   font-size: 0.85rem;
+}
+
+.nota-rodape {
+  display: inline-block;
+  max-width: 42rem;
+  line-height: 1.45;
 }

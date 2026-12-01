@@ -1,65 +1,0 @@
-Script started on Mon Nov 30 12:16:07 2026
-[1m[7m%[27m[1m[0m                                                                     [0m[27m[24m[Jgutis@MacBook-Air-de-Gustavo-2 dashInterativoVisuAra % [K[?2004hrm fotos\ niver\ mat[K[A[49Cls[K[1B[K[A[57Crm fotos\ niver\ mat[K[A[49C[K[1B[K[A[55CRR[7mscript -e 'sh[7mi[7mny::runApp(".", host = "127.0.0.1", port = 4721, launch.browser = FA[7mL[7mSE)'[27m[K[A[A[50CR[27ms[27mc[27mr[27mi[27mp[27mt[27m [27m-[27me[27m [27m'[27ms[27mhi[27mn[27my[27m:[27m:[27mr[27mu[27mn[27mA[27mp[27mp[27m([27m"[27m.[27m"[27m,[27m [27mh[27mo[27ms[27mt[27m [27m=[27m [27m"[27m1[27m2[27m7[27m.[27m0[27m.[27m0[27m.[27m1[27m"[27m,[27m [27mp[27mo[27mr[27mt[27m [27m=[27m [27m4[27m7[27m2[27m1[27m,[27m [27ml[27ma[27mu[27mn[27mc[27mh[27m.[27mb[27mr[27mo[27mw[27ms[27me[27mr[27m [27m=[27m [27mF[27mAL[27mS[27mE[27m)[27m'[?2004l
-Loading required package: shiny
-
-Attaching package: ‘bs4Dash’
-
-The following objects are masked from ‘package:shiny’:
-
-    actionButton, column, insertTab, navbarMenu, tabsetPanel
-
-The following object is masked from ‘package:graphics’:
-
-    box
-
-
-Attaching package: ‘dplyr’
-
-The following objects are masked from ‘package:stats’:
-
-    filter, lag
-
-The following objects are masked from ‘package:base’:
-
-    intersect, setdiff, setequal, union
-
-[1m[22mNew names:
-[36m•[39m `` -> `...1`
-Base carregada: 4042 respostas.
-createTcpServer: address already in use
-Error in initialize(...) : Failed to create server
-Calls: <Anonymous> ... startHttpuvApp -> startServer -> <Anonymous> -> initialize
-Execution halted
-[?25h[1m[7m%[27m[1m[0m                                                                     [0m[27m[24m[Jgutis@MacBook-Air-de-Gustavo-2 dashInterativoVisuAra % [K[?2004hRscript -e 'shiny::runApp(".", host = "127.0.0.1", port = 4721, launch.browser = FALSE)'[K[?2004l
-Loading required package: shiny
-
-Attaching package: ‘bs4Dash’
-
-The following objects are masked from ‘package:shiny’:
-
-    actionButton, column, insertTab, navbarMenu, tabsetPanel
-
-The following object is masked from ‘package:graphics’:
-
-    box
-
-
-Attaching package: ‘dplyr’
-
-The following objects are masked from ‘package:stats’:
-
-    filter, lag
-
-The following objects are masked from ‘package:base’:
-
-    intersect, setdiff, setequal, union
-
-[1m[22mNew names:
-[36m•[39m `` -> `...1`
-Base carregada: 4042 respostas.
-createTcpServer: address already in use
-Error in initialize(...) : Failed to create server
-Calls: <Anonymous> ... startHttpuvApp -> startServer -> <Anonymous> -> initialize
-Execution halted
-[?25h[1m[7m%[27m[1m[0m                                                                     [0m[27m[24m[Jgutis@MacBook-Air-de-Gustavo-2 dashInterativoVisuAra % [K[?2004h[?2004l
-[1m[7m%[27m[1m[0m                                                                     [0m[27m[24m[Jgutis@MacBook-Air-de-Gustavo-2 dashInterativoVisuAra % [K[?2004h

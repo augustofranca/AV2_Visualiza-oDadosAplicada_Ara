@@ -4,7 +4,7 @@ mod_perfil_ui <- function(id) {
     div(
       class = "cabecalho-aba",
       h2("Quem sentou para provar"),
-      p("Idade, estudo, trabalho e se o favorito geral muda de um grupo para outro.")
+      p("Estudo, trabalho e o restante do perfil de quem respondeu.")
     ),
     fluidRow(
       callout(
@@ -22,12 +22,6 @@ mod_perfil_ui <- function(id) {
     fluidRow(
       caixa_grafico(ns("ocupacao"), "340px"),
       caixa_grafico(ns("trabalho"), "280px")
-    ),
-    fluidRow(
-      caixa_grafico(ns("por_idade"), "380px", 12)
-    ),
-    fluidRow(
-      caixa_grafico(ns("por_expertise"), "440px", 12)
     ),
     fluidRow(
       caixa_grafico(ns("etnia"), "340px"),
@@ -55,21 +49,6 @@ mod_perfil_server <- function(id, dados) {
 
     output$trabalho <- renderPlot({
       grafico_barras(dados(), "trabalho", "Onde trabalha", ordem = niveis_trabalho)
-    }, res = 120, bg = "transparent")
-
-    output$por_idade <- renderPlot({
-      grafico_favorito_por(
-        dados(), "idade", "Favorito geral por idade",
-        ordem = niveis_idade
-      )
-    }, res = 120, bg = "transparent")
-
-    output$por_expertise <- renderPlot({
-      d <- dados() %>% mutate(expertise_txt = as.character(expertise))
-      grafico_favorito_por(
-        d, "expertise_txt", "Favorito geral por expertise declarada",
-        ordem = as.character(1:10)
-      )
     }, res = 120, bg = "transparent")
 
     output$etnia <- renderPlot({

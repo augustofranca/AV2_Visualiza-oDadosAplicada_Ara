@@ -324,10 +324,167 @@ grafico_favorito_por <- function(df, coluna, titulo, ordem = NULL) {
     tema_cafe()
 }
 
+cor_xicaras <- c(
+  "Menos de 1" = cor_marca$crema,
+  "1" = unname(cor_notas[["1"]]),
+  "2" = unname(cor_notas[["2"]]),
+  "3" = unname(cor_notas[["3"]]),
+  "4" = unname(cor_notas[["4"]]),
+  "Mais de 4" = unname(cor_notas[["5"]])
+)
+
+grafico_xicaras_escolaridade <- function(df) {
+  if (!nrow(df)) {
+    return(grafico_vazio("Sem respostas neste recorte."))
+  }
+
+  d <- df %>%
+    filter(!is.na(.data$xicaras), !is.na(.data$escolaridade)) %>%
+    count(escolaridade, xicaras, name = "n")
+
+  if (!nrow(d) || !sum(d$n)) {
+    return(grafico_vazio("Sem respostas de xícaras e escolaridade neste recorte."))
+  }
+
+  presentes <- niveis_escolaridade[niveis_escolaridade %in% d$escolaridade]
+  totais <- d %>%
+    group_by(escolaridade) %>%
+    summarise(total = sum(n), .groups = "drop")
+  rotulos <- setNames(
+    paste0(totais$escolaridade, " · ", fmt_n(totais$total)),
+    as.character(totais$escolaridade)
+  )
+
+  d <- d %>%
+    complete(
+      escolaridade = presentes,
+      xicaras = niveis_xicaras,
+      fill = list(n = 0)
+    ) %>%
+    group_by(escolaridade) %>%
+    mutate(pct = .data$n / sum(.data$n)) %>%
+    ungroup() %>%
+    mutate(
+      grupo = factor(
+        unname(rotulos[as.character(escolaridade)]),
+        levels = rev(unname(rotulos[as.character(presentes)]))
+      ),
+      xicaras = factor(xicaras, levels = niveis_xicaras)
+    )
+
+  ggplot(d, aes(pct, grupo, fill = xicaras)) +
+    geom_col(width = 0.72, position = position_stack(reverse = TRUE)) +
+    scale_x_continuous(labels = fmt_pct_eixo, expand = c(0, 0)) +
+    scale_fill_manual(
+      values = cor_xicaras,
+      drop = FALSE,
+      name = "Xícaras por dia",
+      labels = c("< 1", "1", "2", "3", "4", "> 4")
+    ) +
+    labs(
+      title = "Xícaras por dia, por escolaridade",
+      subtitle = "Percentual dentro de cada escolaridade.\nO número é quem respondeu as duas."
+    ) +
+    tema_cafe() +
+    theme(legend.title = element_text(colour = cor_marca$suave, size = 10.5))
+}
+
 pct_sim <- function(x) {
   respondidos <- x[!is.na(x)]
   if (!length(respondidos)) {
     return(NA_real_)
   }
   mean(respondidos == "Sim")
+}
+
+opcoes_caracteristica <- c(
+  "Amargor" = "amargor",
+  "Acidez" = "acidez",
+  "Preferência" = "preferencia"
+)
+
+opcoes_eixo_scatter <- c(
+  "Idade" = "idade",
+  "Expertise" = "expertise",
+  "Torra de que gosta" = "torra",
+  "Intensidade de que gosta" = "intensidade"
+)
+
+grafico_dispersao <- function(df, caracteristica, eixo) {
+  if (!nrow(df) ||
+      !caracteristica %in% opcoes_caracteristica ||
+      !eixo %in% opcoes_eixo_scatter) {
+    return(grafico_vazio("Sem respostas neste recorte."))
+  }
+
+  rotulo_y <- names(opcoes_caracteristica)[match(caracteristica, opcoes_caracteristica)]
+  rotulo_x <- names(opcoes_eixo_scatter)[match(eixo, opcoes_eixo_scatter)]
+  colunas <- paste0("cafe_", c("a", "b", "c", "d"), "_", caracteristica)
+
+  d <- df %>%
+    select(id, all_of(eixo), all_of(colunas)) %>%
+    pivot_longer(all_of(colunas), names_to = "coluna", values_to = "nota") %>%
+    filter(!is.na(.data$nota), !is.na(.data[[eixo]])) %>%
+    mutate(
+      cafe = factor(
+        paste("Café", toupper(substr(.data$coluna, 6, 6))),
+        levels = niveis_cafe
+      ),
+      x = as.numeric(.data[[eixo]])
+    )
+
+  if (!nrow(d)) {
+    return(grafico_vazio("Sem notas neste recorte."))
+  }
+
+  medias <- d %>%
+    group_by(.data$cafe, .data$x) %>%
+    summarise(nota = mean(.data$nota), .groups = "drop")
+  maior <- max(tapply(medias$nota, medias$cafe, function(v) diff(range(v))))
+
+  breaks <- sort(unique(d$x))
+  rotulos <- if (eixo == "expertise") {
+    as.character(breaks)
+  } else if (eixo == "idade") {
+    gsub(" ou ", "\nou ", gsub(" de ", "\nde ", niveis_idade[breaks]))
+  } else {
+    niveis <- switch(
+      eixo,
+      torra = niveis_torra,
+      intensidade = niveis_intensidade
+    )
+    niveis[breaks]
+  }
+
+  ggplot(
+    medias,
+    aes(x = .data$x, y = .data$nota, colour = .data$cafe, group = .data$cafe)
+  ) +
+    geom_line(linewidth = 1.15) +
+    scale_colour_manual(values = cor_cafes) +
+    scale_x_continuous(
+      breaks = breaks,
+      labels = rotulos,
+      expand = expansion(mult = 0.08)
+    ) +
+    scale_y_continuous(breaks = 1:5, limits = c(1, 5), expand = expansion(mult = 0.04)) +
+    labs(
+      title = paste0(rotulo_y, " por ", tolower(rotulo_x)),
+      subtitle = paste0(
+        "A linha é a média das notas.\nEntre os extremos, ela anda no máximo ",
+        format(round(maior, 2), decimal.mark = ",", nsmall = 2),
+        " ponto na escala de 1 a 5."
+      ),
+      x = rotulo_x,
+      y = rotulo_y
+    ) +
+    tema_cafe() +
+    theme(
+      axis.title.x = element_text(colour = cor_marca$suave, size = 11),
+      axis.title.y = element_text(colour = cor_marca$suave, size = 11),
+      axis.text.x = element_text(
+        angle = if (eixo %in% c("torra", "intensidade")) 25 else 0,
+        hjust = if (eixo %in% c("torra", "intensidade")) 1 else 0.5
+      )
+    )
 }

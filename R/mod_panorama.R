@@ -3,17 +3,8 @@ mod_panorama_ui <- function(id) {
   tagList(
     div(
       class = "cabecalho-aba",
-      h2("Uma degustação, quatro cafés"),
-      p("Em outubro de 2023, James Hoffmann e a Cometeer promoveram o Great American Coffee Taste Test. Mais de quatro mil pessoas provaram às cegas os cafés A, B, C e D.")
-    ),
-    fluidRow(
-      callout(
-        title = "Os filtros valem para todas as abas",
-        status = "warning",
-        width = 12,
-        elevation = 1,
-        "O ícone à direita do topo abre o recorte por idade, gênero e expertise. A escolha de um favorito geral veio depois das notas de 1 a 5."
-      )
+      h2("Degustação às cegas:"),
+      uiOutput(ns("intro"))
     ),
     uiOutput(ns("kpis")),
     fluidRow(
@@ -29,6 +20,15 @@ mod_panorama_ui <- function(id) {
 
 mod_panorama_server <- function(id, dados) {
   moduleServer(id, function(input, output, session) {
+    output$intro <- renderUI({
+      p(
+        paste0(
+          fmt_n(nrow(dados())),
+          " pessoas provaram quatro cafés distintos em uma grande degustação organizada por James Hoffmann e a Cometeer, na Great American Coffee Taste Test, realizada em outubro de 2023. O que os dados nos dizem sobre esse evento?"
+        )
+      )
+    })
+
     output$kpis <- renderUI({
       d <- dados()
       n_fav <- sum(!is.na(d$favorito))

@@ -12,13 +12,6 @@ server <- function(input, output, session) {
       d <- dplyr::filter(d, .data$idade %in% idades)
     }
 
-    generos <- input$filtro_genero
-    if (is.null(generos)) {
-      d <- d[0, , drop = FALSE]
-    } else if (length(generos) < length(niveis_genero)) {
-      d <- dplyr::filter(d, .data$genero %in% generos)
-    }
-
     faixa <- input$filtro_expertise
     if (faixa[[1]] > 1 || faixa[[2]] < 10) {
       d <- dplyr::filter(
@@ -37,7 +30,6 @@ server <- function(input, output, session) {
 
   observeEvent(input$filtro_limpar, {
     updateCheckboxGroupInput(session, "filtro_idade", selected = niveis_idade)
-    updateCheckboxGroupInput(session, "filtro_genero", selected = niveis_genero)
     updateSliderInput(session, "filtro_expertise", value = c(1, 10))
   })
 

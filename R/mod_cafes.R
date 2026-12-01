@@ -21,6 +21,12 @@ mod_cafes_ui <- function(id) {
     fluidRow(
       caixa_grafico(ns("likert"), "340px", 7),
       caixa_grafico(ns("confrontos"), "380px", 5)
+    ),
+    fluidRow(
+      caixa_grafico(ns("por_idade"), "460px", 12)
+    ),
+    fluidRow(
+      caixa_grafico(ns("dispersao"), "460px", 12)
     )
   )
 }
@@ -65,5 +71,13 @@ mod_cafes_server <- function(id, dados) {
     output$confrontos <- renderPlot({
       grafico_confrontos(dados())
     }, res = 120, bg = "transparent")
+
+    output$por_idade <- renderPlot({
+      grafico_dispersao(dados(), "preferencia", "idade")
+    }, res = 110, bg = "transparent")
+
+    output$dispersao <- renderPlot({
+      grafico_dispersao(dados(), "preferencia", "expertise")
+    }, res = 110, bg = "transparent")
   })
 }

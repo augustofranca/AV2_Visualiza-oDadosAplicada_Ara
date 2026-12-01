@@ -75,7 +75,7 @@ tema_bs4 <- fresh::create_theme(
     dark = cor_marca$espresso
   ),
   fresh::bs4dash_layout(
-    sidebar_width = "250px",
+    sidebar_width = "300px",
     main_bg = cor_marca$papel,
     content_padding_x = "1.1rem",
     content_padding_y = "1rem"
